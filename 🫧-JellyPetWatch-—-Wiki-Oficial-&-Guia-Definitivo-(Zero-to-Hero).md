@@ -59,3 +59,36 @@ graph TD
     MembraneView --> SKScene
     Quad --> Shader
 ```
+
+1.3 Fluxo de Atualização a 60 FPS (Sequence Diagram)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 👤 Usuário (Pulso)
+    participant View as JellyPetMembraneView
+    participant State as JellyPetState
+    participant Scene as JellyPetShaderScene (CPU)
+    participant GPU as JellyPetSDFShader (GPU)
+
+    User->>View: Arrasta o dedo na tela (DragGesture.onChanged)
+    View->>Scene: Define isDragging = true e targetTouchOffset
+    View->>State: registerPetting(at: location)
+    State->>State: Aumenta affection (+0.012), pettingIntensity = 1.0
+    State->>User: Dispara Haptic (.click) + Cria FloatingHeart (a cada 180ms)
+
+    loop A cada Frame (60 FPS / ~16.6ms)
+        Scene->>Scene: Calcula dt e integra Mola 2D (currentTouchOffset, touchVelocity)
+        Scene->>State: onTick(dt) -> decai afeto/carinho se solto
+        Scene->>Scene: Calcula Respiração + Squash & Stretch (halfW, halfH)
+        Scene->>Scene: Atualiza posição da Gota de Snack e Piscada (uBlink)
+        Scene->>GPU: Envia 15 SKUniforms atualizados
+        GPU->>GPU: Executa main() em paralelo para todos os pixels da tela
+        GPU-->>User: Renderiza Gelatina Liquid Glass + Rosto Kawaii
+    end
+
+    User->>View: Solta o dedo (DragGesture.onEnded)
+    View->>Scene: isDragging = false, targetTouchOffset = .zero
+    View->>State: endPetting()
+    Note over Scene,GPU: A mola subamortecida oscila ao redor do centro (efeito Jiggle!)
+```
