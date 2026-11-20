@@ -92,3 +92,30 @@ sequenceDiagram
     View->>State: endPetting()
     Note over Scene,GPU: A mola subamortecida oscila ao redor do centro (efeito Jiggle!)
 ```
+
+1.4 Máquina de Estados de Humor e Afeto
+A propriedade [moodTitle](file:///Users/cancio/.gemini/antigravity/scratch/JellyPetWatch/JellyPetWatch/Models/JellyPetState.swift#L97-L111) em [JellyPetState](file:///Users/cancio/.gemini/antigravity/scratch/JellyPetWatch/JellyPetWatch/Models/JellyPetState.swift#L72-L169) reflete o estado emocional do bichinho em tempo real:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Feliz : Início (affection = 0.72)
+
+    state "Ronronando 🫧" as Ronronando
+    state "Radiante 💖" as Radiante
+    state "Feliz ✨" as Feliz
+    state "Quer Carinho 🥺" as QuerCarinho
+    state "Carente 💧" as Carente
+
+    Feliz --> Ronronando : Toque / Snack (isBeingPetted ou intensity > 0.45)
+    Radiante --> Ronronando : Toque / Snack
+    QuerCarinho --> Ronronando : Toque / Snack
+    Carente --> Ronronando : Toque / Snack
+
+    Ronronando --> Radiante : Solta o dedo (affection >= 0.80)
+    Ronronando --> Feliz : Solta o dedo (0.45 <= affection < 0.80)
+    Ronronando --> QuerCarinho : Solta o dedo (0.20 <= affection < 0.45)
+
+    Radiante --> Feliz : Decaimento temporal (-0.004/s)
+    Feliz --> QuerCarinho : Decaimento temporal (-0.004/s)
+    QuerCarinho --> Carente : Decaimento temporal (affection < 0.20, mín 0.10)
+```
