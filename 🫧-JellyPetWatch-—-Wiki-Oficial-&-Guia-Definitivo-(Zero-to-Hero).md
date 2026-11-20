@@ -29,6 +29,7 @@ Por que usamos u_anim_time em vez de u_time? No SKShader, o identificador u_time
 
 1.2 Diagrama de Arquitetura em Camadas
 
+```mermaid
 graph TD
     subgraph WatchOS_App["⌚ Camada SwiftUI (watchOS)"]
         App["JellyPetWatchApp\n(@main)"] --> Screen["JellyPetWatchScreen\n(ZStack + Digital Crown)"]
@@ -57,3 +58,4 @@ graph TD
     MembraneView <--> PetState
     MembraneView --> SKScene
     Quad --> Shader
+```
