@@ -1,3 +1,0 @@
-Bem-vindo à documentação técnica e matemática completa do JellyPetWatch, um Tamagotchi tátil, orgânico e interativo para Apple Watch (watchOS 10+).
-
-Neste projeto, não existe nenhuma imagem PNG, sprite sheet ou modelo 3D importado para o bichinho. Cada curva gelatinosa, fusão líquida, refração de luz com dispersão cromática, reflexo especular e expressão facial kawaii é sintetizada matematicamente em tempo real na GPU a 60 FPS usando Signed Distance Fields (SDF), o operador Polynomial Smooth Minimum (smin) e física de Oscilador Harmônico Subamortecido (Mola 2D).
